@@ -5,6 +5,7 @@ import 'pages/auth_gate.dart';
 import 'pages/startup_page.dart';
 import 'services/auth_service.dart';
 import 'widgets/ui.dart';
+import 'config/supabase_config.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,8 +14,10 @@ void main() {
 
 Future<void> _siapkanAplikasi() async {
   // Isi dua nilai ini dari Connect / API Keys project Supabase kamu.
-  const url = 'https://gwwbmbgomkqofxsaqymd.supabase.co';
-  const key = 'sb_publishable_9Bd5-uNzJ5arEKMuWurkNg_Yy5d9W_0';
+  await Supabase.initialize(
+  url: SupabaseConfig.url,
+  anonKey: SupabaseConfig.key,
+);
   if (url.startsWith('MASUKKAN') || key.startsWith('MASUKKAN')) {
     throw StateError('Isi Project URL dan Publishable Key di lib/main.dart.');
   }
